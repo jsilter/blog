@@ -12,6 +12,13 @@
   url: "https://github.com/gcorso/DiffDock"
   featured: true
 
+- name: "BioConfoundBench"
+  description: "Benchmark testing whether frontier models can recover a biological relatedness signal that a dominant confounder hides. 58 questions over protein, nucleotide, and scRNA-seq fixtures with deterministic ground truth."
+  role: "Author"
+  url: "https://huggingface.co/datasets/silterra/bioconfoundbench"
+  new: true
+  featured: true
+
 - name: "Premval"
   description: "Neutral leaderboard for protein conformational ensemble generators, scored on a fixed metric panel over the ATLAS molecular dynamics set."
   role: "Author"

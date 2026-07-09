@@ -38,6 +38,13 @@ I'm an AI/ML engineer with over fifteen years of experience in life sciences. My
 <div class="site-section-title">Tools & Libraries</div>
 
 <div class="site-card-grid">
+  <a href="https://huggingface.co/datasets/silterra/bioconfoundbench" class="site-card">
+    <div class="site-card-header">
+      <span class="site-card-name">BioConfoundBench</span>
+      <span class="site-card-badge-new">New</span>
+    </div>
+    <p class="site-card-desc">Benchmark testing whether frontier models can recover a biological relatedness signal that a dominant confounder hides. 58 questions over protein, nucleotide, and scRNA-seq fixtures with deterministic ground truth.</p>
+  </a>
   <a href="https://premval--web.modal.run/" class="site-card">
     <div class="site-card-header">
       <span class="site-card-name">Premval</span>
