@@ -193,6 +193,7 @@ blockquote {
   display: flex;
   align-items: center;
   gap: 1rem;
+  scroll-margin-top: 5rem;
 }
 
 .site-section-title::after {
@@ -200,6 +201,30 @@ blockquote {
   flex: 1;
   height: 1px;
   background: var(--tertiary, #e0ddd8);
+  order: 2;
+}
+
+/* Anchor link, revealed on hover (always visible to keyboard focus) */
+.site-anchor {
+  order: 1;
+  color: var(--accent) !important;
+  text-decoration: none !important;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  margin-left: -0.5rem;
+}
+
+.site-section-title:hover .site-anchor,
+.site-anchor:focus {
+  opacity: 0.6;
+}
+
+.site-anchor:hover {
+  opacity: 1 !important;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 /* ── Shared card system ── */

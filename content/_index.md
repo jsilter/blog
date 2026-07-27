@@ -35,7 +35,7 @@ title: "Jacob Silterra"
 I'm an AI/ML engineer with over fifteen years of experience in life sciences. My work spans multiple domains, from genomics and protein structure prediction to computer vision. I'm driven by the belief that computational methods can meaningfully improve how we understand, diagnose, and treat disease.
 </p>
 
-<div class="site-section-title">Tools & Libraries</div>
+<div class="site-section-title" id="tools">Tools & Libraries<a class="site-anchor" href="#tools" aria-label="Link to Tools & Libraries">#</a></div>
 
 <div class="site-card-grid">
   <a href="https://huggingface.co/datasets/silterra/bioconfoundbench" class="site-card">
@@ -69,7 +69,7 @@ I'm an AI/ML engineer with over fifteen years of experience in life sciences. My
 
 </div>
 
-<div class="site-section-title">Open Source Contributions</div>
+<div class="site-section-title" id="open-source">Open Source Contributions<a class="site-anchor" href="#open-source" aria-label="Link to Open Source Contributions">#</a></div>
 
 <div class="site-card-grid">
   <a href="https://github.com/jwohlwend/boltz" class="site-card" style="--card-accent: var(--accent-teal);">
@@ -108,7 +108,7 @@ I'm an AI/ML engineer with over fifteen years of experience in life sciences. My
   </a>
 </div>
 
-<div class="site-section-title">Publications</div>
+<div class="site-section-title" id="publications">Publications<a class="site-anchor" href="#publications" aria-label="Link to Publications">#</a></div>
 
 <div class="site-card-grid">
   <a href="https://doi.org/10.1101/2024.11.19.624167" class="site-card" style="--card-accent: var(--accent-teal);">
@@ -172,14 +172,14 @@ I'm an AI/ML engineer with over fifteen years of experience in life sciences. My
   </a>
 </div>
 
-<div class="site-section-title">Education</div>
+<div class="site-section-title" id="education">Education<a class="site-anchor" href="#education" aria-label="Link to Education">#</a></div>
 
 <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
   <span class="site-pill">M.S. Bioinformatics</span>
   <span class="site-pill">B.S. Applied Physics</span>
 </div>
 
-<div class="site-section-title">Connect</div>
+<div class="site-section-title" id="connect">Connect<a class="site-anchor" href="#connect" aria-label="Link to Connect">#</a></div>
 
 <div style="display: flex; gap: 0.75rem;">
   <a href="https://github.com/jsilter" class="site-btn">GitHub</a>
