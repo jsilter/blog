@@ -14,3 +14,13 @@ writing_examples/wordpress_archive/*.json
 writing_examples/wordpress_archive/html/
 writing_examples/wordpress_archive/cdx_raw.txt
 
+
+# Obsidian desktop app
+*.appimage
+*.AppImage
+
+# Old blog exports: may contain commenter details. Never commit these.
+/BlogArchive/
+
+# Obsidian settings
+.obsidian/
