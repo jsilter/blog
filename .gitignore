@@ -7,3 +7,10 @@ content/.obsidian/
 CLAUDE.md
 AGENTS.md
 
+# WordPress DB dumps: contain a password hash, commenter emails, and IP addresses.
+# This repo publishes to GitHub Pages. Never commit these.
+writing_examples/wordpress_archive/*.sql
+writing_examples/wordpress_archive/*.json
+writing_examples/wordpress_archive/html/
+writing_examples/wordpress_archive/cdx_raw.txt
+
