@@ -39,6 +39,19 @@ Pushing to `main` deploys it through GitHub Actions.
    git push
    ```
 
+### Previewing
+
+`hugo server -D` shows the post as it will really appear, and refreshes each time you save.
+Keep it open next to your editor.
+
+Kate can also render Markdown as you type, which is handy for a quick check:
+
+1. `sudo apt install markdownpart`, then restart Kate.
+2. Turn on **Document Preview** in **Settings > Configure Kate > Plugins**.
+3. Open a `.md` file and click **Preview** in the sidebar.
+
+Kate only understands plain Markdown, so it won't show the site's styling, equations, or shortcodes like `{{< figure >}}`.
+
 ### Without Hugo
 
 Create the file by hand in any editor and paste in the front matter above.
