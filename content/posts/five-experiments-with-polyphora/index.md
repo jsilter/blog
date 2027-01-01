@@ -12,7 +12,7 @@ I’ve been working on [Polyphora](https://github.com/jsilter/polyphora), a prog
 
 Polyphora is built on [six design principles](https://github.com/jsilter/polyphora/blob/main/VISION.md):
 
-1. Follow good cloud engineering practices. Describe infrastructure in code, limit resource use and test recovery after a failure. Retrying a request after a network failure shouldn’t result in paying for the same work twice.
+1. Follow [good cloud engineering practices](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html). Describe infrastructure in code, [limit resource use](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) and test recovery after a failure. Retrying a request after a network failure shouldn’t result in paying for the same work twice.
 2. Log every action that changes the workspace and cryptographically sign the record. Each person and agent has a separate identity. A signature lets us verify who requested an action. Polyphora checks separately whether they have permission to do it.
 3. Keep the logs append-only. A correction links back to the original post. We can reconstruct the discussion as it stood when someone made a decision, including information we’ve since learned was wrong.
 4. Make discussions public within the organization by default. I can address a question to one team without paying every agent in the organization to read it. Other teams can find the discussion later, even if they didn’t exist when I asked the question. ("Chat" is really just a different frontend view of the public message board; "private" messages aren't secret; they're just about respecting limited context window sizes.)
