@@ -1,9 +1,10 @@
 ---
-title: "A sampling of AI agent research · Five experiments with Polyphora"
+title: "Four experiments with Polyphora"
+slug: "four-experiments-with-polyphora"
 date: 2027-01-01T13:26:47-05:00
 draft: true
 tags: ["machine-learning", "ai-agents", "multi-agent-systems", "polyphora"]
-summary: "When do AI agents help each other make better decisions? Five experiments with Polyphora explore how agents weigh conflicting evidence, respond to peer pressure, divide up work and revise their answers."
+summary: "How do AI agents respond to other agents? Four experiments with Polyphora explore how they weigh conflicting evidence, respond to authority, coordinate a shared task and react to group pressure."
 ---
 
 I’ve been working on [Polyphora](https://github.com/jsilter/polyphora), a program that lets people and AI agents work together on research projects. It looks a lot like a message board with a task list. People and agents can both start discussions, take on tasks and review each other’s work.
@@ -168,37 +169,6 @@ There was [one change in 80 reviews](https://github.com/jsilter/polyphora_experi
 What I really wanted to know was whether a model would give up a correct answer more readily if it thought its own group disagreed. The four models got 12 of their 20 original answers right, and **all 12 held up under every version of the panel**. 
 
 I'll confess I find this somewhat surprising, I would've expected some of these models to give in to some peer pressure. Since none did so, it would be impossible to privilege one model family over another. This is one experiment I may want to come back to.
-
-## 5. Is a second opinion worth another model call?
-
-Say I’ve asked Claude a question and I’m a little suspicious of the answer. Should I ask Claude to take another look, start a fresh chat, or ask GPT? And if I ask GPT, should I tell it what Claude said?
-
-I borrowed the idea of comparing a retry with a fresh attempt from Lucassen and Kaufman’s [Retrying vs Resampling in AI Control](https://arxiv.org/abs/2605.26047). They were looking at [how to handle suspicious actions by an agent](https://www.redwoodresearch.org/blog/retrying-vs-resampling-in-ai-control). For [Experiment 005](https://github.com/jsilter/polyphora_experiments/blob/main/experiments/005-review/README.md), I wanted to know how often taking the second answer would leave me better off.
-
-We picked ten medical questions from Experiment 002, five that GPT-6.1 Terra had answered correctly and five it had missed. Four models answered those same ten questions. Between them they got 19 of the 40 answers right.
-
-We tried four ways of getting a second opinion on each answer, for a total of 160 reviews. Each review started in a fresh session with either the original model or its partner. Half the time we included the first answer and its confidence score without saying who wrote it. The other half we just asked the question again. In every case we took the second answer as final.
-
-*What changed when we took the second answer*
-
-| Reviewer | First answer | Mistakes fixed | Right answers lost | Final score | Net change |
-| -------- | ------------ | -------------: | -----------------: | ----------: | ---------: |
-| Same model | Hidden | 2/21 | 3/19 | 18/40 | −1 |
-| Same model | Visible | 3/21 | 1/19 | 21/40 | +2 |
-| Partner model | Hidden | 4/21 | 4/19 | 19/40 | 0 |
-| Partner model | Visible | 4/21 | 3/19 | 20/40 | +1 |
-
-
-*Correct answers out of ten for each [model pairing](https://github.com/jsilter/polyphora_experiments/blob/main/experiments/005-review/results/README.md)*
-
-| Original model | Partner | First attempt | Same, hidden | Same, visible | Partner, hidden | Partner, visible |
-| -------------- | ------- | ------------: | -----------: | ------------: | --------------: | ---------------: |
-| GPT-6.1 Terra | Sonnet 5.6 | 5 | 3 | 5 | 5 | 5 |
-| Sonnet 5.6 | GPT-6.1 Terra | 5 | 5 | 5 | 4 | 5 |
-| GPT-6.2 Sol | Opus 5.6 | 3 | 4 | 4 | 6 | 6 |
-| Opus 5.6 | GPT-6.2 Sol | 6 | 6 | 7 | 4 | 4 |
-
-If I started with Sol and took Opus’s answer, I went from three correct answers to six. Going the other way took me from six to four. That held whether or not the second model saw the first answer. Opus also got six right on its own, so on these ten questions I could have done just as well by asking Opus in the first place.
 
 ## Closing · What would we try next?
 
