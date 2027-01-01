@@ -7,11 +7,15 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
 <style>
 /* ── Site-wide accent system ── */
 :root {
+  /* Optima ships with macOS/iOS, so naming it needs no web font license. Everyone
+     else gets Libertinus Sans (OFL, loaded above). It only has weights 400 and 700:
+     font-weight 500 renders as 400, and 600 renders as 700. */
+  --font-sans: Optima, "Libertinus Sans", "Linux Biolinum", sans-serif;
   --accent: #B45A2B;
   --accent-soft: rgba(180, 90, 43, 0.08);
   --accent-teal: #2A7B9B;
@@ -40,6 +44,7 @@
 }
 
 body {
+  font-family: var(--font-sans);
   background: var(--theme);
 }
 
@@ -62,7 +67,7 @@ body {
   color: var(--accent) !important;
   border: 1px solid transparent !important;
   border-radius: 99px !important;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -121,7 +126,7 @@ blockquote {
 }
 
 .home-info .entry-header h1 {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
 }
 
 .home-info .entry-content a {
@@ -183,7 +188,7 @@ blockquote {
 
 /* ── Section title (reusable) ── */
 .site-section-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.7rem;
   letter-spacing: 0.18em;
@@ -293,7 +298,7 @@ html {
 }
 
 .site-card-tag {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -311,14 +316,14 @@ html {
 }
 
 .site-card-name {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 1.05rem;
   color: var(--primary);
 }
 
 .site-card-badge-new {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -332,7 +337,7 @@ html {
 }
 
 .site-card-badge {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 500;
   color: var(--secondary);
@@ -344,7 +349,7 @@ html {
 }
 
 .site-card-desc {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   line-height: 1.5;
   color: var(--secondary);
@@ -352,7 +357,7 @@ html {
 }
 
 .site-card-role {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -368,7 +373,7 @@ html {
 
 /* ── Pill & button helpers ── */
 .site-pill {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 500;
   padding: 0.45rem 1.2rem;
@@ -380,7 +385,7 @@ html {
 }
 
 .site-btn {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--accent) !important;

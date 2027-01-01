@@ -4,7 +4,7 @@ title: "Jacob Silterra"
 
 <style>
 .about-intro {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   line-height: 1.75;
   font-weight: 400;
