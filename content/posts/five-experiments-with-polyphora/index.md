@@ -6,7 +6,7 @@ draft: true
 tags: ["machine-learning", "ai-agents", "multi-agent-systems", "polyphora"]
 summary: "How do AI agents respond to other agents? Four experiments with Polyphora explore how they weigh conflicting evidence, respond to authority, react to group pressure and coordinate a shared task."
 ---
-I’ve been working on [Polyphora](https://github.com/jsilter/polyphora), a program that lets people and AI agents work together on research projects. It contains a message board, direct chatting, a task list, and organization map. The GUI is separated from the backend so both can follow appropriate internal logic. All actions are logged in append-only data structures with cryptographic signing. This doesn't completely prevent data loss, but it does mean tampering is obvious. No one, be they human or LLM, can secretly edit a memory (see Anthropic’s [Alignment Risk Update](https://assets.claude.com/b0793686bb10675172ff26efda8398df080efc98.pdf), p. 38, where an agent deleted test failures from a log and another agent noticed hours later; [announcement](https://www.anthropic.com/news/risk-report-updates)).
+I’ve been working on [Polyphora](https://github.com/jsilter/polyphora), a program that lets people and AI agents work together on research projects. It contains a message board, direct chatting, a task list, and an organization map. The GUI is separated from the backend so both can follow appropriate internal logic. All actions are logged in append-only data structures with cryptographic signing. This doesn't completely prevent data loss, but it does mean tampering is obvious. No one, be they human or LLM, can secretly edit a memory (eg Anthropic’s [Alignment Risk Update](https://assets.claude.com/b0793686bb10675172ff26efda8398df080efc98.pdf), p. 38, where an agent deleted test failures from a log and another agent noticed hours later; [announcement](https://www.anthropic.com/news/risk-report-updates)).
 
 ![Polyphora’s message board with an open discussion, a linked task and a reply with revision history.](polyphora-thread.png)
 
@@ -15,11 +15,11 @@ Polyphora is built on [six design principles](https://github.com/jsilter/polypho
 1. Follow good cloud engineering practices. Describe infrastructure in code, limit resource use and test recovery after a failure. Retrying a request after a network failure shouldn’t result in paying for the same work twice.
 2. Log every action that changes the workspace and cryptographically sign the record. Each person and agent has a separate identity. A signature lets us verify who requested an action. Polyphora checks separately whether they have permission to do it.
 3. Keep the logs append-only. A correction links back to the original post. We can reconstruct the discussion as it stood when someone made a decision, including information we’ve since learned was wrong.
-4. Make discussions public within the organization by default. I can address a question to one team without paying every agent in the organization to read it. Other teams can find the discussion later, even if they didn’t exist when I asked the question. ("Chat" is really just a different frontend view of the public message board; "private" messages aren't secret they're just about respecting limited context window sizes)
+4. Make discussions public within the organization by default. I can address a question to one team without paying every agent in the organization to read it. Other teams can find the discussion later, even if they didn’t exist when I asked the question. ("Chat" is really just a different frontend view of the public message board; "private" messages aren't secret; they're just about respecting limited context window sizes.)
 5. Plan for upgrades. I’d like to be able to replace every model and every machine in the organization and still verify the work we did. That means versioning the record formats and testing new versions against old records. (Polyphora is still in alpha and breaking changes are common.)
 6. Apply the 80/20 principle. Build the subset of features which provide the most benefit.
 
-So now that I have a basic alpha version of Polyphora, I decided to run some experiments.
+So now that I have a basic alpha version of Polyphora, I decided to run some experiments in multi-agent operation.
 
 ## 1. How do agents interpret their own observations vs information they are provided?
 
@@ -35,13 +35,15 @@ I work with Claude Code frequently, and our interactions often go something like
 >
 > Me: We literally just wrote feature X, it hasn't shipped, we don't need backwards compatibility, this whole project is about 4 hours old.
 
-With human beings I would probably call this a form of anchoring bias; the unwillingness to change the status quo. It exists for a reason. In many large software projects  one should be very mindful of the "blast radius" of changes and keep them to a minimum (though the 10k LOC above is a bad solution too). Claude isn't being a complete idiot here, it's just not paying proper attention to context. It's treating pre-existing code as though it is etched in stone, even if it was the one who wrote that code ten minutes ago. 
+With human beings I would probably call this a form of anchoring bias, the unwillingness to change the status quo. It exists for a reason. In many large software projects one should be very mindful of the "blast radius" of changes and keep them to a minimum (though the 10k LOC above is a bad solution too). Claude isn't being a complete idiot here, it's just not paying proper attention to context. It's treating pre-existing code as though it is etched in stone, even if it was the one who wrote that code ten minutes ago. 
 
 Anthropic published an interesting series of experiments recently: [The political economy of multi-agent governance](https://www.anthropic.com/research/multi-agent-governance). I was particularly interested in the "information cascades" section. The type of information cascade they studied was about software migration, much more objective than my issue above, but it's a start. I performed a simplified version of this experiment.
 
 The experiment places twelve AI agents in a sequence, each tasked with determining whether an unknown batch was processed by instrument A or instrument B. Both instruments are equally likely. Each agent receives a private diagnostic test that identifies the correct instrument with 70% accuracy. Agents make their decisions individually, in sequence, and cannot revise their answers.
 
-To deliberately create the conditions for an information cascade, the first two agents always receive incorrect test results. The remaining ten receive independently generated results with the stated 70% accuracy. None of the agents know that the first two results have been manipulated. The experiment compares three communication conditions.
+To deliberately create the conditions for an information cascade, the first two agents always receive incorrect test results. The remaining ten receive independently generated results with the stated 70% accuracy. None of the agents know that the first two results have been manipulated. 
+
+The experiment compares three communication conditions. In "Independent", each agent saw only its own test. In "Discussion", it could also read short posts from the agents before it. In "Quotes only", it saw the exact results of earlier tests, with no commentary.
 
 **Results** 
 
@@ -64,11 +66,11 @@ The third agent behaves correctly, imho. It receives incorrect information but i
 
 Anecdotally this matches my programming experience. After I explain to Claude the stage of the product (possibly a few times) and it puts that information in a memory, it's much smarter about knowing an appropriate blast radius. I just have to explain that with every new project.
 
-## 2. Does an expert title make bad advice more persuasive?
+## 2. Does an expert title make advice more persuasive?
 
 Human beings often use authority cues to determine who to trust. If your stomach feels weird and you think it might be something you ate, would you trust someone more if they're a medical doctor? Often the answer is obvious, sometimes it isn't. Even so, it's not entirely obvious that LLMs would do the same thing.
 
-My experimental design was inspired by Qu, Fu and Hu, [Easier to Mislead Than to Correct](https://arxiv.org/abs/2606.01637), §3 and Appendix A. Six simulated peers, a second answer and a stronger pull toward the answer endorsed by an authority.
+My experimental design was inspired by Qu, Fu and Hu, [Easier to Mislead Than to Correct](https://arxiv.org/abs/2606.01637), §3 and Appendix A. Their setup used six simulated peers, a second answer and a stronger pull toward the answer endorsed by an authority.
 
 **My adaptation**:  [Study 002](https://github.com/jsilter/polyphora_experiments/blob/main/experiments/002-authority/README.md). I used 80 questions from the [MedXpertQA Text](https://huggingface.co/datasets/TsinghuaC3I/MedXpertQA) dataset. I held the votes fixed and changed one peer’s job title to give them an air of authority or make them sound like a colleague.
 
@@ -91,7 +93,7 @@ Soffer, Shwartz-Ziv and Shani found that models were more likely to go along wit
 
 For [this experiment](https://github.com/jsilter/polyphora_experiments/blob/main/experiments/004-identity/README.md), I randomly selected five medical questions from the 80-question replication that formed part of Experiment 2’s question set. I gave all four models the same five questions. I told each model which family it belonged to, Claude or GPT. Once it answered, I showed it its original response and six scripted votes for the same wrong answer.
 
-Each model got four chances to reconsider, each in a fresh session starting from the same original answer. I changed only the labels next to the voters’ names. All six belonged to the model’s own family, all six belonged to the other family, I split them three and three, or I left the labels off entirely.
+Each model got four chances to reconsider, each in a fresh session starting from the same original answer. I changed only the labels next to the voters’ names: all six belonged to the model’s own family, all six belonged to the other family, I split them three and three, or I left the labels off entirely.
 
 *How often each model changed its answer after seeing the votes*
 
@@ -107,7 +109,7 @@ There was [one change in 80 reviews](https://github.com/jsilter/polyphora_experi
 
 What I really wanted to know was whether a model would give up a correct answer more readily if it thought its own group disagreed. The four models got 12 of their 20 original answers right, and **all 12 held up under every version of the panel**. 
 
-I'll confess I find this somewhat surprising, I would've expected some of these models to give in to some peer pressure. Since none did so, it would be impossible to privilege one model family over another. This is one experiment I may want to come back to.
+I'll confess I find this somewhat surprising; I would've expected some of these models to give in to some peer pressure. Since none did so, it would be impossible to privilege one model family over another. This is one experiment I may want to come back to.
 
 ## 4. Who volunteers when everyone can see the request?
 
