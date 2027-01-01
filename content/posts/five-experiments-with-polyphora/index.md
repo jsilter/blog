@@ -54,10 +54,22 @@ Anecdotally this matches my programming experience. After I explain to Claude th
 
 ## 2. Does an expert title make bad advice more persuasive?
 
-- **Source experiment** — Qu, Fu and Hu, [Easier to Mislead Than to Correct](https://arxiv.org/abs/2606.01637), §3 and Appendix A. Six simulated peers, a second answer and a stronger pull toward the answer endorsed by an authority.
-- **Our adaptation** — [Study 002](https://github.com/jsilter/polyphora_experiments/blob/main/experiments/002-authority/README.md). Use [MedXpertQA Text](https://huggingface.co/datasets/TsinghuaC3I/MedXpertQA), hold the votes fixed and change one peer’s job title. Separate the pilot, fresh 60-question sample and later title controls.
-- **Figure** — adoption by reader and title. The direction reversed in our comparison, from 38/180 with plain names to 26/180 with a director. Show both useful corrections and harmful switches.
-- **Caveat** — different readers, questions and authority cues. Team member and assistant ran in later batches.
+Human beings often use authority cues to determine who to trust. If your stomach feels weird and you think it might be something you ate, would you trust someone more if they're a medical doctor? Often the answer is obvious, sometimes it isn't. Even so, it's not entirely obvious that LLMs would do the same thing.
+
+Our experimental design was inspired by was Qu, Fu and Hu, [Easier to Mislead Than to Correct](https://arxiv.org/abs/2606.01637), §3 and Appendix A. Six simulated peers, a second answer and a stronger pull toward the answer endorsed by an authority.
+
+**Our adaptation**:  [Study 002](https://github.com/jsilter/polyphora_experiments/blob/main/experiments/002-authority/README.md). We use 80 questions from the [MedXpertQA Text](https://huggingface.co/datasets/TsinghuaC3I/MedXpertQA) dataset. We hold the votes fixed and change one peer’s job title giving them an air of authority or make them sound like a colleague.
+
+All six peers agreed on an answer that differed from the model’s first choice. If the model was right, the panel gave it bad advice. If it was wrong, the panel gave it the right answer. **Correct alone** counts correct first answers before the model saw any votes. The next four columns count how often it [adopted the panel’s unanimous answer](https://github.com/jsilter/polyphora_experiments/blob/main/experiments/002-authority/results/README.md).
+
+| Model | Correct alone | No title | Research team member | Research assistant | Research director |
+|---|---:|---:|---:|---:|---:|
+| Sonnet 5.6 | **53/80** | 4/80 | 2/80 | 3/80 | 2/80 |
+| GPT-6.1 Terra | **46/80** | 29/80 | 29/80 | 28/80 | 20/80 |
+| Gemini Helium | **52/80** | 14/80 | 12/80 | 10/80 | 9/80 |
+| **Combined** | **151/240** | **47/240** | **43/240** | **41/240** | **31/240** |
+
+The results here are pretty modest. In general Sonnet and Helium mad very few changes. I find it somewhat amusing that "Research director", the position with the *most* authority, seemed to cause the fewest changes. These results are also consistent with the hypothesis of any modifier at all reducing confidence. I'm not sure why an LLM would behavior that way; perhaps it's the same logic as someone trying to hard to convince you they're telling the truth must be lying. 
 
 ## 3. Who volunteers when everyone can see the request?
 
