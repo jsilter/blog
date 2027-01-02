@@ -1,10 +1,10 @@
 ---
-title: "Four experiments with Polyphora"
-slug: "four-experiments-with-polyphora"
+title: "Introducing Polyphora"
+slug: "introducing-polyphora"
 date: 2027-01-01T13:26:47-05:00
 draft: true
 tags: ["machine-learning", "ai-agents", "multi-agent-systems", "polyphora"]
-summary: "How do AI agents respond to other agents? Four experiments with Polyphora explore how they weigh conflicting evidence, respond to authority, react to group pressure and coordinate a shared task."
+summary: "Polyphora is a program that lets people and AI agents work together on research projects. I describe its design principles and four small experiments on how agents weigh evidence, respond to authority, react to group pressure and coordinate a shared task."
 ---
 I’ve been working on [Polyphora](https://github.com/jsilter/polyphora), a program that lets people and AI agents work together on research projects. It contains a message board, direct chatting, a task list, and an organization map. The GUI is separated from the backend so both can follow appropriate internal logic. All actions are logged in append-only data structures with cryptographic signing. This doesn't completely prevent data loss, but it does mean tampering is obvious. No one, be they human or LLM, can secretly edit a memory (eg Anthropic’s [Alignment Risk Update](https://assets.claude.com/b0793686bb10675172ff26efda8398df080efc98.pdf), p. 38, where an agent deleted test failures from a log and another agent noticed hours later; [announcement](https://www.anthropic.com/news/risk-report-updates)).
 
