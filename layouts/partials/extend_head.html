@@ -43,9 +43,85 @@
   --border: rgb(50, 50, 55);
 }
 
+/* ── Type scale ──
+   PaperMod sets its sizes in px, which ignore the reader's browser font-size
+   setting. Everything here is in rem instead, so that setting works, and the root
+   is a percentage for the same reason (a px root would override it).
+   With the usual 16px browser default, 1rem is 18px and body text is 20.25px
+   (PaperMod: 18px). Headings stay close to PaperMod's sizes. */
+html {
+  font-size: 112.5%;
+}
+
+/* Narrow screens: a smaller increase (body 19.1px), to keep enough words per line.
+   Zooming a desktop browser far enough also lands here. */
+@media (max-width: 600px) {
+  html { font-size: 106.25%; }
+}
+
+:root {
+  /* 40 times the body size, the same ratio as PaperMod's 720px / 18px, so line
+     length in characters is unchanged. */
+  --main-width: 45rem;
+}
+
 body {
   font-family: var(--font-sans);
+  font-size: 1.125rem;
   background: var(--theme);
+}
+
+.page-header h1,
+.post-title,
+.post-content h1 { font-size: 2.25rem; }
+.first-entry .entry-header h1 { font-size: 2rem; }
+.post-content h2 { font-size: 1.8rem; }
+.post-content h3,
+.entry-header h2 { font-size: 1.4rem; }
+.logo a { font-size: 1.4rem; }
+.post-content h4 { font-size: 1.125rem; }
+.post-content h5 { font-size: 1rem; }
+.post-content h6 { font-size: 0.875rem; }
+#menu a,
+.breadcrumbs a,
+.archive-posts,
+.first-entry .entry-content,
+.post-content figure > figcaption { font-size: 1rem; }
+.entry-content,
+.post-meta,
+.breadcrumbs,
+.first-entry .entry-footer,
+.entry-cover,
+.archive-count,
+.archive-meta,
+.copy-code,
+.post-content figure > figcaption > p { font-size: 0.875rem; }
+.entry-footer,
+.pagination a,
+.paginav .title { font-size: 0.8125rem; }
+.footer {
+  font-size: 0.75rem;
+  line-height: 2;
+}
+
+/* Wide formulas scroll inside their own box instead of widening the whole page
+   on phones and at high zoom. The padding keeps tall symbols from being clipped. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Same for inline formulas, but only at the narrowest widths (small phones, 400%
+   zoom): overflow on an inline-block moves it off the text baseline. */
+@media (max-width: 360px) {
+  .katex {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
 }
 
 /* ── Links ── */
